@@ -29,6 +29,7 @@ Premium, typography-driven portfolio website with subtle motion, light-only aest
 ## 🏗️ Technical Architecture
 
 ### Tech Stack
+
 | Component | Technology |
 |-----------|------------|
 | Framework | Next.js 15 (App Router) |
@@ -40,6 +41,7 @@ Premium, typography-driven portfolio website with subtle motion, light-only aest
 | Language | TypeScript |
 
 ### Site Structure
+
 ```
 / (Homepage)
 ├── /work (Project Archive - future)
@@ -53,6 +55,7 @@ Premium, typography-driven portfolio website with subtle motion, light-only aest
 ## 📐 Design System
 
 ### Responsive Breakpoints
+
 - **Mobile:** 320px - 767px
 - **Tablet:** 768px - 1023px
 - **Desktop:** 1024px+
@@ -60,6 +63,7 @@ Premium, typography-driven portfolio website with subtle motion, light-only aest
 ### Typography System
 
 **Playfair Display (Serif) - Headings**
+
 ```
 Hero Heading (H1):
 ├─ Desktop (1024px+): 96px, weight 700, letter-spacing -0.02em
@@ -78,6 +82,7 @@ Subsection Heading (H3):
 ```
 
 **Inter (Sans) - Body & UI**
+
 ```
 Body Large:
 ├─ Desktop: 20px, weight 400, line-height 1.6
@@ -95,6 +100,7 @@ UI Text (buttons, labels):
 ```
 
 ### Color Palette (Light Mode Only)
+
 ```css
 --color-bg-primary: #FFFFFF
 --color-bg-secondary: #FAFAFA
@@ -110,6 +116,7 @@ UI Text (buttons, labels):
 **Rationale:** All text colors meet WCAG AAA (7:1+) contrast requirements.
 
 ### Spacing (8px Grid System)
+
 ```css
 --space-xs: 4px      /* Minimal - icons, tight spacing */
 --space-sm: 8px
@@ -127,12 +134,14 @@ UI Text (buttons, labels):
 ## ✨ Motion & Animation
 
 ### Guiding Principles
+
 - All animations **200-300ms** with `cubic-bezier(0.4, 0, 0.2, 1)` easing
 - Respect `prefers-reduced-motion` media query (disable all animations)
 - Subtle = refined, not invisible
 - Mobile: Reduce animation complexity (no parallax on phones)
 
 ### Page Load Sequence
+
 1. Navigation fades in (200ms, ease-out)
 2. Hero heading slides up + fades (400ms, delay 100ms)
 3. Subtitle fades in (300ms, delay 300ms)
@@ -140,12 +149,14 @@ UI Text (buttons, labels):
 5. Scroll indicator pulses (infinite, gentle)
 
 ### Scroll Animations
+
 - **Sections:** Fade + slide up on enter (400ms, `intersectionObserver`)
 - **Project list:** Stagger reveal (100ms delay each item)
 - **Images:** Parallax 0.2-0.3 ratio (desktop only, disabled on mobile/reduced-motion)
 - **Text:** Letter-spacing expand on hover (100ms)
 
 ### Micro-interactions (Limited Set)
+
 - **Nav links:** Underline grows from center (200ms)
 - **Buttons:** Scale 1.02 on hover (150ms, no shadow)
 - **Project cards:** Background reveal on hover (250ms)
@@ -154,6 +165,7 @@ UI Text (buttons, labels):
 **Anti-pattern:** No shadow bloat, no simultaneous animations on single element.
 
 ### Mobile Performance Safeguards
+
 - Disable parallax entirely on mobile (GPU heavy)
 - Reduce stagger delays (50ms instead of 100ms)
 - Disable page transitions on slow devices (detected via `navigator.deviceMemory`)
@@ -165,13 +177,15 @@ UI Text (buttons, labels):
 ### Homepage
 
 #### Hero Section
-- **Heading:** "AZIZ AHMAD RIZQI YUWONO" (Playfair, responsive sizing above)
+
+- **Heading:** "Aziz Ahmad Rizqi Yuwono" (Playfair, responsive sizing above)
 - **Subtitle:** "Full-Stack Developer & Creative Technologist" (Inter, 20-24px)
 - **CTAs:** Primary button (accent fill) + Secondary button (outline)
 - **Navigation:** Minimal top bar, animated underline hover on links
 - **Background:** Solid white, no graphics
 
 #### Featured Projects Section
+
 - **Count:** 4 projects (TBD: can adjust to 3-6 based on content)
 - **Format:** Numbered list (01, 02, 03, 04)
 - **Interaction:** Hover reveals thumbnail preview
@@ -179,16 +193,19 @@ UI Text (buttons, labels):
 - **CTA:** "View All Work →" link
 
 #### About Teaser
+
 - **Format:** Pull quote (italic serif, large)
 - **Content:** 1-2 sentence snapshot of philosophy
 - **CTA:** "Read full story →" link to `/about`
 
 #### Footer / Contact
+
 - **Heading:** "LET'S WORK TOGETHER" (H2)
 - **Content:** Email address (primary CTA), social links
 - **Spacing:** 128px top margin from content
 
 ### Case Study Page Template
+
 - **Hero:** Full-width hero image/mockup with parallax (0.2-0.3 on desktop)
 - **Metadata:** Client, role, year, technologies (grid layout)
 - **Content Sections:**
@@ -200,11 +217,13 @@ UI Text (buttons, labels):
 - **Spacing:** 96px section gaps
 
 ### About Page
+
 - **Structure:** Hero section + narrative sections (TBD)
 - **Content:** Story, values, approach
 - **CTA:** Link to contact or selected work
 
 ### Contact Page
+
 - **Form:** Name, email, message (basic)
 - **Submit CTA:** Primary button
 - **Success state:** Confirmation message
@@ -215,17 +234,20 @@ UI Text (buttons, labels):
 ## ♿ Accessibility (WCAG 2.1 Level AAA)
 
 ### Color & Contrast
+
 - ✅ All text meets 7:1 contrast ratio (AAA standard)
 - ✅ No color alone conveys information (icons + text labels)
 - ✅ Focus indicators visible (outline or highlight)
 
 ### Semantic HTML
+
 - ✅ Proper heading hierarchy (h1 → h2 → h3, no skips)
 - ✅ `<nav>`, `<main>`, `<article>`, `<section>` tags used correctly
 - ✅ Form inputs have explicit `<label>` elements
 - ✅ Buttons use `<button>` tag, links use `<a>` tag
 
 ### Interactive Elements
+
 - ✅ All interactive elements keyboard accessible (Tab navigation)
 - ✅ Focus order logical (top-to-bottom, left-to-right)
 - ✅ No keyboard traps
@@ -233,22 +255,26 @@ UI Text (buttons, labels):
 - ✅ Enter/Space activate buttons
 
 ### Images & Media
+
 - ✅ All images have descriptive `alt` attributes
 - ✅ Decorative images use `alt=""` + `aria-hidden="true"`
 - ✅ GIFs/videos have captions (if text content)
 
 ### Screen Reader Support
+
 - ✅ `aria-label` on icon-only buttons
 - ✅ `aria-describedby` on complex sections
 - ✅ Live regions for dynamic content (if any)
 - ✅ Skip links to main content
 
 ### Motion
+
 - ✅ Respect `prefers-reduced-motion: reduce` (all animations disabled)
 - ✅ No auto-playing videos/animations
 - ✅ No flashing content (no strobing)
 
 ### Testing Requirements (for implementation)
+
 - Color contrast check: WAVE, axe, or manual verification
 - Keyboard navigation: Full page walkthrough with Tab/Shift+Tab/Enter
 - Screen reader: Test with NVDA (Windows) or JAWS
@@ -269,6 +295,7 @@ UI Text (buttons, labels):
 | Animation Frame Rate | 60fps |
 
 ### Performance Optimizations
+
 - ✅ Image optimization (Next.js `<Image>` component)
 - ✅ Font subsetting (only Latin characters needed)
 - ✅ Lazy loading for off-screen sections
@@ -281,6 +308,7 @@ UI Text (buttons, labels):
 ## 📈 Analytics & Tracking
 
 **Provider:** Vercel Web Analytics
+
 - Privacy-friendly (no cookies, no tracking pixels)
 - Automatic Core Web Vitals tracking
 - Dashboard in Vercel console
@@ -291,18 +319,21 @@ UI Text (buttons, labels):
 ## 🎨 Visual Guidelines
 
 ### Imagery
+
 - **Hero images:** Full-width, aspect ratio 16:9 (desktop), 1:1 (mobile)
 - **Project mockups:** Clean, minimal, show product (not UI chrome)
 - **Gifs/animations:** Max 10MB, optimized (mp4 preferred over gif)
 - **Screenshots:** 2x resolution for retina clarity
 
 ### Spacing & Layout
+
 - Use 8px grid religiously (no arbitrary spacing)
 - Section gaps: 96px (desktop), 64px (tablet), 48px (mobile)
 - Content padding: 32px (mobile), 48px (tablet), 64px (desktop)
 - Max content width: 1280px
 
 ### Borders & Shadows
+
 - Borders: 1px solid `--color-border`, no rounded corners (modern aesthetic)
 - Shadows: Minimal, only on cards/modals (1px blur, 4px blur, 8px blur max)
 - No drop shadows on text
@@ -312,6 +343,7 @@ UI Text (buttons, labels):
 ## ✅ Success Criteria (QA Checklist)
 
 ### Visual
+
 - [ ] No "AI template" vibes (original, specific to Aziz)
 - [ ] Consistent 8px grid throughout
 - [ ] Typography scales smoothly across breakpoints
@@ -321,6 +353,7 @@ UI Text (buttons, labels):
 - [ ] Print styles (portfolio often printed to PDF)
 
 ### Technical
+
 - [ ] Lighthouse score > 90 on all pages
 - [ ] FCP < 1.5s (measured on 4G throttle)
 - [ ] All animations 60fps (Chrome DevTools Performance)
@@ -331,6 +364,7 @@ UI Text (buttons, labels):
 - [ ] Vercel Web Analytics configured and tracking
 
 ### Content
+
 - [ ] Hero copy is specific, not generic
 - [ ] Project featured (4 projects, TBD content)
 - [ ] Case studies have metrics/impact
@@ -338,6 +372,7 @@ UI Text (buttons, labels):
 - [ ] Mobile experience intuitive (no horizontal scroll, touch-friendly)
 
 ### Deployment
+
 - [ ] Build passes without warnings
 - [ ] Zero TypeScript errors
 - [ ] Environment variables configured
@@ -349,6 +384,7 @@ UI Text (buttons, labels):
 ## 📝 Implementation Notes
 
 ### For Developer (Gemini)
+
 1. **Start with design tokens:** Tailwind config with color, spacing, typography
 2. **Build components in order:** Nav → Button → Hero → Featured Projects → Footer
 3. **Test accessibility as you go:** Don't leave it for the end
@@ -357,12 +393,14 @@ UI Text (buttons, labels):
 6. **Test on real devices:** Not just browser DevTools
 
 ### Known Constraints
+
 - **No dark mode:** Simplifies scope, no need for theme provider
 - **Projects TBD:** Homepage structure assumes 4 featured projects (adjust if different count)
 - **WCAG AAA is strict:** May require careful typography & color testing, especially serif fonts
 - **Parallax on mobile:** Disabled entirely to preserve battery & performance
 
 ### Future Enhancements (Out of Scope)
+
 - Dark mode toggle
 - Blog section
 - Testimonials/social proof
@@ -378,6 +416,7 @@ UI Text (buttons, labels):
 **Target Platform:** Gemini CLI for implementation
 
 **Deliverables:**
+
 1. ✅ Design spec (this document)
 2. ⏳ Implementation plan
 3. ⏳ Code repository with deployment

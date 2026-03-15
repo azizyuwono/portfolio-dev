@@ -1,7 +1,13 @@
+import { Hero } from '@/components/home/hero';
+import { FeaturedProjects } from '@/components/home/featured-projects';
+import { AboutTeaser } from '@/components/home/about-teaser';
+
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
-    </main>
+    <>
+      <Hero />
+      <FeaturedProjects />
+      <AboutTeaser />
+    </>
   );
 }
