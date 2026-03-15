@@ -2,8 +2,33 @@
 
 @import "tailwindcss";
 
-/* CSS custom properties for reference (main config in tailwind.config.ts) */
-:root {
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  /* Typography */
+  --text-h1-desktop: 96px;
+  --text-h2-desktop: 48px;
+  --text-h3-desktop: 32px;
+  --text-body-lg-desktop: 20px;
+  --text-body-desktop: 18px;
+  --text-body-sm-desktop: 14px;
+
+  --text-h1-tablet: 72px;
+  --text-h2-tablet: 40px;
+  --text-h3-tablet: 28px;
+  --text-body-lg-tablet: 18px;
+  --text-body-tablet: 16px;
+
+  --text-h1-mobile: 48px;
+  --text-h2-mobile: 32px;
+  --text-h3-mobile: 24px;
+  --text-body-lg-mobile: 16px;
+  --text-body-mobile: 16px;
+
+  /* Colors */
   --color-bg-primary: #FFFFFF;
   --color-bg-secondary: #FAFAFA;
   --color-text-primary: #0A0A0A;
@@ -13,6 +38,19 @@
   --color-accent-hover: #2563EB;
   --color-border-light: #E5E5E5;
   --color-divider: #F0F0F0;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+  --spacing-5xl: 128px;
+
+  --animate-pulse-subtle: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* Base Styles */
@@ -28,24 +66,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Typography */
-h1 {
+h1, h2, h3 {
   font-family: var(--font-serif);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-h3 {
-  font-family: var(--font-serif);
-  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -57,51 +79,6 @@ p {
 
 a {
   transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Responsive Typography Base */
-@media (min-width: 1024px) {
-  h1 { font-size: 96px; }
-  h2 { font-size: 48px; }
-  h3 { font-size: 32px; }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  h1 { font-size: 72px; }
-  h2 { font-size: 40px; }
-  h3 { font-size: 28px; }
-}
-
-@media (max-width: 767px) {
-  h1 { font-size: 48px; }
-  h2 { font-size: 32px; }
-  h3 { font-size: 24px; }
-}
-
-/* Custom Typography Classes */
-@media (min-width: 1024px) {
-  .text-h1-desktop { font-size: 96px; }
-  .text-h2-desktop { font-size: 48px; }
-  .text-h3-desktop { font-size: 32px; }
-  .text-body-lg-desktop { font-size: 20px; }
-  .text-body-desktop { font-size: 18px; }
-  .text-body-sm-desktop { font-size: 14px; }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .text-h1-tablet { font-size: 72px; }
-  .text-h2-tablet { font-size: 40px; }
-  .text-h3-tablet { font-size: 28px; }
-  .text-body-lg-tablet { font-size: 18px; }
-  .text-body-tablet { font-size: 16px; }
-}
-
-@media (max-width: 767px) {
-  .text-h1-mobile { font-size: 48px; }
-  .text-h2-mobile { font-size: 32px; }
-  .text-h3-mobile { font-size: 24px; }
-  .text-body-lg-mobile { font-size: 16px; }
-  .text-body-mobile { font-size: 16px; }
 }
 
 /* Accessibility */

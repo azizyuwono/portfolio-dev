@@ -38,7 +38,7 @@ export function Hero() {
         animate="visible"
       >
         {/* Main Heading */}
-        <motion.h1 variants={itemVariants} className="font-serif font-bold text-h1-mobile md:text-h1-tablet lg:text-h1-desktop text-text-primary leading-tight letter-spacing-tighter mb-6 md:mb-8">
+        <motion.h1 variants={itemVariants} className="font-serif font-bold text-h1-mobile md:text-h1-tablet lg:text-h1-desktop text-text-primary leading-tight tracking-tighter mb-6 md:mb-8">
           AZIZ AHMAD RIZQI YUWONO
         </motion.h1>
 

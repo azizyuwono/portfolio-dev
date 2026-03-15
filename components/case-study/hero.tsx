@@ -40,7 +40,7 @@ export function CaseStudyHero({ title, subtitle, imageUrl }: CaseStudyHeroProps)
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
       >
-        <h1 className="font-serif text-h1-mobile md:text-h1-tablet lg:text-h1-desktop font-bold text-white text-center leading-tight letter-spacing-tighter">
+        <h1 className="font-serif text-h1-mobile md:text-h1-tablet lg:text-h1-desktop font-bold text-white text-center leading-tight tracking-tighter">
           {title}
         </h1>
         {subtitle && (
